@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "front-end",
   "version": "0.1.0",
   "private": true,
@@ -35,5 +36,22 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+=======
+  "name": "back-end",
+  "version": "1.0.0",
+  "description": "Product-based searching using AI",
+  "license": "ISC",
+  "author": "Brijesh",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+    ,"start": "node app.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+>>>>>>> aeb71d86850469c0f898e56a79bd013f16d57256
   }
 }

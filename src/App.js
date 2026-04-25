@@ -16,6 +16,7 @@ function App() {
       .catch(err => console.error(err));
   }, []);
 
+  
 
   const handleSearch = async () => {
     if (!query) return;
