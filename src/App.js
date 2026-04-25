@@ -1,30 +1,29 @@
-import logo from './logo.svg';
-import { useState, useEffect } from 'react';
-import './App.css';
+import { useEffect, useState } from "react";
+
+const BASE_URL = "https://back-end-k5zp.onrender.com";
 
 function App() {
- const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState([]);
   const [query, setQuery] = useState("");
   const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  
+  // Fetch products from backend
   useEffect(() => {
-    fetch("http://localhost:5000/products")
+    fetch(`${BASE_URL}/products`)
       .then(res => res.json())
       .then(data => setProducts(data))
       .catch(err => console.error(err));
   }, []);
 
-  
-
+  // Get recommendations
   const handleSearch = async () => {
     if (!query) return;
 
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5000/recommend", {
+      const res = await fetch(`${BASE_URL}/recommend`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -43,41 +42,79 @@ function App() {
 
   return (
     <div style={{ padding: 20 }}>
-      <h2>AI Product Recommendation System</h2>
+      <h1 style={{ textAlign: "center" }}>
+         AI Product Recommendation System
+      </h1>
 
-      <input
-        type="text"
-        placeholder="e.g. phone under 500"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        style={{ marginRight: 10 }}
-      />
+      {/* Input Section */}
+      <div style={{ textAlign: "center", marginBottom: 20 }}>
+        <input
+          style={{
+            padding: "10px",
+            width: "250px",
+            marginRight: "10px",
+            borderRadius: "5px"
+          }}
+          type="text"
+          placeholder="e.g. phone under 500"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
 
-      <button onClick={handleSearch}>Search</button>
+        <button
+          style={{ padding: "10px 15px" }}
+          onClick={handleSearch}
+        >
+          Search
+        </button>
+      </div>
 
-      {loading && <p>Loading...</p>}
+      {loading && <p>⏳ Getting recommendations...</p>}
 
+      {/* All Products */}
       <h3>All Products</h3>
-      <ul>
+      <div style={{ display: "flex", gap: "15px", flexWrap: "wrap" }}>
         {products.map(p => (
-          <li key={p.id}>
-            {p.name} - {p.price}
-          </li>
+          <div
+            key={p.id}
+            style={{
+              border: "1px solid #ddd",
+              padding: "15px",
+              borderRadius: "10px",
+              width: "180px",
+              boxShadow: "0 2px 5px rgba(0,0,0,0.1)"
+            }}
+          >
+            <h4>{p.name}</h4>
+            <p> {p.price}</p>
+            <p>📦 {p.category}</p>
+          </div>
         ))}
-      </ul>
+      </div>
 
-      <h3>Recommended Products</h3>
-      <ul>
+      {/* Recommendations */}
+      <h3 style={{ marginTop: 30 }}>Recommended Products</h3>
+      <div style={{ display: "flex", gap: "15px", flexWrap: "wrap" }}>
         {recommendations.length > 0 ? (
           recommendations.map((p, i) => (
-            <li key={i}>
-              {p.name} - {p.price}
-            </li>
+            <div
+              key={i}
+              style={{
+                border: "2px solid green",
+                padding: "15px",
+                borderRadius: "10px",
+                width: "180px",
+                background: "#f0fff0"
+              }}
+            >
+              <h4>{p.name}</h4>
+              <p> {p.price}</p>
+            </div>
           ))
         ) : (
           <p>No recommendations yet</p>
         )}
-      </ul>
+      </div>
     </div>
   );
 }
